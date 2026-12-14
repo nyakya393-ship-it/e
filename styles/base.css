@@ -1,0 +1,128 @@
+:root {
+  --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --transition-speed: 250ms;
+  --header-height: 56px;
+  --bottom-nav-height: 62px;
+  --side-nav-width: 210px;
+
+  --accent: #603aff;
+  --accent-soft: rgba(96, 58, 255, 0.14);
+  --accent-text: #ffffff;
+  --lime: #d4eb19;
+  --win: #22c55e;
+  --win-soft: rgba(34, 197, 94, 0.14);
+  --lose: #f43f5e;
+  --lose-soft: rgba(244, 63, 94, 0.14);
+  --draw: #94a3b8;
+  --salmon: #ff6b2c;
+  --salmon-soft: rgba(255, 107, 44, 0.15);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.15);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.15);
+}
+
+html[data-theme="dark"] {
+  --bg: #111420;
+  --bg-elevated: #181c2c;
+  --bg-card: #1e2336;
+  --bg-subtle: #252b42;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f1f5f9;
+  --text-secondary: #9aa4bc;
+  --text-muted: #6e7891;
+  --header-bg: rgba(17, 20, 32, 0.92);
+  --nav-bg: #161a29;
+  --highlight-bg: rgba(234, 255, 61, 0.25);
+}
+
+html[data-theme="light"] {
+  --bg: #f3f5fa;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #e9edf5;
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text: #151926;
+  --text-secondary: #525d73;
+  --text-muted: #7c879e;
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --nav-bg: #ffffff;
+  --highlight-bg: rgba(96, 58, 255, 0.18);
+}
+
+html[data-animations="off"] *,
+html[data-animations="off"] *::before,
+html[data-animations="off"] *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: contain;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+mark.search-hl {
+  background: var(--highlight-bg);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
