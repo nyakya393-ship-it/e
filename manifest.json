@@ -1,0 +1,25 @@
+{
+  "name": "Horagai Bay Viewer",
+  "short_name": "Horagai Bay",
+  "description": "ホラガイベイのZIPデータを取り込み、バトル・サーモンランの記録を閲覧・分析するアプリ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#131622",
+  "theme_color": "#603aff",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

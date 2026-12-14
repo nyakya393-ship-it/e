@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#603aff">
+  <meta name="description" content="ホラガイベイのZIPデータを取り込み、バトル・サーモンランの記録を閲覧・分析するアプリ">
+  <title>Horagai Bay Viewer</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/screens.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <div class="app-body">
+      <nav id="app-nav" class="app-nav" aria-label="メインナビゲーション"></nav>
+
+      <main id="app-main" class="app-main" tabindex="-1">
+        <div id="view-tab-battle" class="tab-view active"></div>
+        <div id="view-tab-salmon" class="tab-view"></div>
+        <div id="view-tab-analysis" class="tab-view"></div>
+      </main>
+    </div>
+
+    <!-- サブ画面（詳細・設定・ゴミ箱等：横スライド遷移） -->
+    <div id="subscreen-layer" class="subscreen-layer" aria-hidden="true"></div>
+
+    <!-- 下部フィルター／期間パネル -->
+    <div id="bottom-sheet-layer" class="bottom-sheet-layer" aria-hidden="true"></div>
+
+    <!-- プレイヤー詳細（下から全画面スライド） -->
+    <div id="player-panel-layer" class="player-panel-layer" aria-hidden="true"></div>
+
+    <!-- インポート中の最小化・展開可能進捗パネル -->
+    <div id="import-floating-panel" class="import-floating-panel hidden" aria-live="polite"></div>
+
+    <!-- モーダル（確認・完了・JSONビューア等） -->
+    <div id="modal-layer" class="modal-layer" aria-hidden="true"></div>
+
+    <!-- トースト通知 -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- 隠しファイル入力（ZIPインポート・バックアップ復元用） -->
+    <input id="zip-file-input" type="file" accept=".zip,application/zip" multiple hidden>
+    <input id="restore-file-input" type="file" accept=".zip,application/zip" hidden>
+  </div>
+
+  <script src="./vendor/zip.js"></script>
+  <script src="./vendor/chart.js"></script>
+  <script type="module" src="./src/core/app.js"></script>
+</body>
+</html>
